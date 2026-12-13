@@ -1,0 +1,28 @@
+Tagespflege-Organizer – Testversion 0.2
+=======================================
+
+A) Auf dem iPhone / iPad (empfohlen)
+------------------------------------
+1. Den Link zur App in Safari öffnen.
+2. Unten auf "Teilen" (Quadrat mit Pfeil nach oben) tippen.
+3. "Zum Home-Bildschirm" wählen und bestätigen.
+4. Die App ab jetzt immer über das neue Symbol auf dem Home-Bildschirm öffnen.
+   Sie funktioniert dann auch ohne Internet.
+
+B) Auf PC / Laptop
+------------------
+Den Link im Browser öffnen (Chrome, Edge, Firefox, Safari). Alternativ die Datei
+"index.html" speichern und per Doppelklick öffnen.
+
+Zum Ausprobieren "Mit Beispieldaten ausprobieren" wählen. Unter Einstellungen
+→ "Alle Daten löschen" kann man danach mit den eigenen Daten neu starten.
+
+Wichtig zum Datenschutz und zur Datensicherung
+----------------------------------------------
+- Alle Daten und Fotos bleiben nur auf dem eigenen Gerät. Nichts wird ins Internet übertragen.
+  Über den Link wird nur das Programm geladen, nicht die Daten.
+- iPhone und PC gleichen sich NICHT ab. Übertragen geht nur über "Sicherung" und "Wiederherstellen".
+- Bitte regelmäßig unter Einstellungen eine Sicherung erstellen (z. B. in iCloud Drive speichern).
+  Die Sicherungsdatei enthält persönliche Daten der Kinder, also vertraulich behandeln.
+
+Feedback: Was fehlt? Was ist umständlich? Was würdest du täglich nutzen?
