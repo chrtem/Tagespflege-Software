@@ -1,4 +1,4 @@
-Tagespflege-Organizer – Testversion 0.2
+Tagespflege-Organizer – Testversion 0.4
 =======================================
 
 A) Auf dem iPhone / iPad (empfohlen)
@@ -26,3 +26,30 @@ Wichtig zum Datenschutz und zur Datensicherung
   Die Sicherungsdatei enthält persönliche Daten der Kinder, also vertraulich behandeln.
 
 Feedback: Was fehlt? Was ist umständlich? Was würdest du täglich nutzen?
+
+NEU IN VERSION 0.3 – FINANZEN
+- Beim Kind unter „Bearbeiten → Zahlungen“ die monatlichen Soll-Beträge eintragen
+  (Jugendamt, Zuzahlung Eltern, Essensgeld).
+- In den Finanzen legt „Monat buchen“ diese Zahlungen als offene Posten an.
+  Ist das Geld da, auf ✓ tippen. Überfällige Zahlungen erscheinen auch unter „Heute“.
+- Gewinn-Vergleich: Pauschale gegen tatsächliche Ausgaben, die günstigere Variante ist markiert.
+- Die Pauschale wird höchstens bis zur Höhe der Einnahmen angesetzt, Freihalteplätze
+  (50 € je Monat) und Stundenänderungen („gilt ab“) werden berücksichtigt.
+- Steuerfreie Erstattungen des Jugendamts (Unfall-, Alters-, Kranken- und Pflegeversicherung)
+  haben eigene Kategorien und zählen nicht zum Gewinn.
+- Monatsübersicht, Filter und Suche bei den Buchungen, eigene Kategorien in den Einstellungen.
+Alle Berechnungen sind eine Orientierung und keine Steuerberatung.
+
+NEU IN VERSION 0.4 – ALLTAG
+- „Für mehrere Kinder eintragen“: Essen, Schlaf, Wickeln oder Notiz für alle anwesenden
+  Kinder auf einmal (einzelne Kinder lassen sich abwählen).
+- Schlaf: Auf der Karte steht „schläft seit …“ mit Knopf „☀️ Aufgewacht“,
+  bei mehreren schlafenden Kindern auch „Alle aufgewacht“.
+- Abholen: Auswahl, wer abholt (Eltern und hinterlegte Abholberechtigte).
+  Bei anderen Personen erscheint ein Hinweis zur schriftlichen Erlaubnis.
+- Fehlende Abholzeiten der Vortage werden auf „Heute“ rot angezeigt und lassen sich
+  mit Vorschlag der üblichen Abholzeit nachtragen.
+- Abwesenheit über mehrere Tage: im Feld „bis einschließlich“ ein Enddatum wählen.
+- Schließtage, Feiertage und Wochenenden: „Heute“ zeigt klar, dass geschlossen ist.
+  Kinder ohne Betreuungstag stehen eingeklappt unter „Nicht eingeplant“.
+- Kompaktere Kinderkarten, ältere Tageseinträge eingeklappt.

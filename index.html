@@ -77,7 +77,21 @@ h3{font-size:15px;margin:14px 0 6px}
 .kid-head{display:flex;gap:10px;align-items:center;min-width:0}
 .avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex:none}
 .kid-name{font-weight:600;font-size:16px;cursor:pointer}
-.quick{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.qb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px 4px;font:inherit;font-size:11px;line-height:1.2;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.qb i{font-style:normal;font-size:20px;line-height:1.2}
+.qb:active{background:var(--primary-soft)}
+details.morelogs{margin-top:8px;font-size:13px}
+details.morelogs summary{cursor:pointer;color:var(--primary)}
+details.morelogs .loglist{margin-top:2px}
+.pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pickgrid .btn{flex-direction:column;align-items:flex-start;padding:10px 12px;min-height:56px;text-align:left}
+.warnt{color:#8a5a10}
+.kid-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.kid-status{flex:none;text-align:right}
+.kid-actions{margin-top:8px}
+.kidcard .quick{margin-top:8px;padding-top:8px}
+.kidlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:2px 10px;margin:4px 0}
 .loglist{margin:8px 0 0;padding:0;list-style:none;font-size:13.5px}
 .loglist li{padding:4px 2px;cursor:pointer;border-radius:6px}
 .loglist li:hover{background:#f6f3ee}
@@ -151,6 +165,25 @@ legend{font-weight:600;padding:0 6px;font-size:14px}
 .print-only{display:none}
 .sig{display:flex;gap:40px;margin-top:50px}
 .sig div{flex:1;border-top:1px solid #333;padding-top:4px;font-size:12px}
+.seg{display:flex;gap:4px;background:#ebe5da;padding:4px;border-radius:10px;margin-bottom:12px}
+.seg label{flex:1;flex-direction:row;justify-content:center;align-items:center;padding:9px;border-radius:7px;font-size:15px;color:var(--text);cursor:pointer;position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+form[data-type=einnahme] .seg-einnahme{background:#fff;box-shadow:var(--shadow);font-weight:600;color:var(--ok)}
+form[data-type=ausgabe] .seg-ausgabe{background:#fff;box-shadow:var(--shadow);font-weight:600;color:var(--danger)}
+form[data-type=einnahme] .cat-ausgabe,form[data-type=ausgabe] .cat-einnahme{display:none}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.cmpbox{border:2px solid var(--line);border-radius:10px;padding:10px 12px}
+.cmpbox b{display:block;font-size:22px;margin:2px 0}
+.cmpbox.best{border-color:var(--ok);background:var(--ok-soft)}
+.inc{color:var(--ok)}
+.paidbtn{color:var(--ok);border-color:var(--ok-soft);font-weight:600}
+.fhead{margin-bottom:12px}
+td.wrap{overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+.dshort{display:none}
+.exp{color:var(--danger)}
+details.how{margin-top:8px;font-size:13px;color:var(--muted)}
+details.how summary{cursor:pointer;color:var(--primary)}
 .code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#f1ede6;padding:1px 5px;border-radius:4px;cursor:pointer;display:inline-block;margin:2px 0}
 @media (max-width:760px){
   nav#nav{display:none}
@@ -190,6 +223,22 @@ legend{font-weight:600;padding:0 6px;font-size:14px}
   .mcal td{padding:3px 0;font-size:11.5px}
   .sig{gap:16px}
   .letterhead{flex-direction:column;gap:8px}
+  .filters{grid-template-columns:1fr 1fr}
+  .dt{display:none}
+  .kidcard{padding:12px}
+  .kidcard .quick{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+  .qb{font-size:9.5px;padding:4px 0 3px;letter-spacing:-.2px}
+  .qb i{font-size:19px}
+  .groupbar .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .groupbar .row .btn{padding:5px 2px;font-size:13px}
+  .groupbar .row .btn.accent{grid-column:1/-1}
+  .dlong{display:none}
+  .dshort{display:inline}
+  table.mtab{font-size:13.5px}
+  table.mtab th,table.mtab td{padding:6px 4px}
+  .paidbtn{min-width:44px;font-size:18px!important}
+  .cmp{grid-template-columns:1fr}
+  .cmpbox b{font-size:20px}
 }
 @media (max-width:380px){ .yearcal{grid-template-columns:1fr} }
 @media print{
@@ -225,7 +274,7 @@ legend{font-weight:600;padding:0 6px;font-size:14px}
 'use strict';
 /* ===== Konfiguration ===== */
 const FEEDBACK_CONTACT = ''; // z. B. E-Mail-Adresse für Feedback der Testerinnen
-const APP_VERSION = '0.2';
+const APP_VERSION = '0.4';
 const STORE = 'tagespflege_organizer_v1'; // alter localStorage-Schlüssel (Migration/Fallback)
 
 /* ===== Konstanten ===== */
@@ -255,9 +304,13 @@ const EVTYPES = {
 };
 const CLOSURE_TYPES = ['schliesstag','krankheit'];
 const FIN_CATS = {
-  einnahme:['Laufende Geldleistung Jugendamt','Zuzahlung Eltern','Essensgeld','Sonstige Einnahme'],
+  einnahme:['Laufende Geldleistung Jugendamt','Zuzahlung Eltern','Essensgeld','Freihalteplatz (Jugendamt)','Erstattung Unfallversicherung','Erstattung Alterssicherung','Erstattung Kranken- und Pflegeversicherung','Sonstige Einnahme'],
   ausgabe:['Lebensmittel','Spiel- und Bastelmaterial','Hygiene/Pflege','Fahrtkosten','Fortbildung','Versicherung','Miete/Nebenkosten (anteilig)','Sonstige Ausgabe']
 };
+// Erstattungen des Jugendamts zur Unfall-, Alters-, Kranken- und Pflegeversicherung (§ 3 Nr. 9 EStG) – zählen nicht als steuerpflichtige Einnahme
+const TAXFREE_CATS = ['Erstattung Unfallversicherung','Erstattung Alterssicherung','Erstattung Kranken- und Pflegeversicherung'];
+// Monatliche Soll-Beträge je Kind: [Schlüssel, Kategorie, Bezeichnung]
+const FEE_KEYS = [['jugendamt','Laufende Geldleistung Jugendamt','Jugendamt (laufende Geldleistung)'],['eltern','Zuzahlung Eltern','Zuzahlung Eltern'],['essen','Essensgeld','Essensgeld']];
 const BUNDESLAENDER = {'':'– bitte wählen –',BW:'Baden-Württemberg',BY:'Bayern',BE:'Berlin',BB:'Brandenburg',HB:'Bremen',HH:'Hamburg',HE:'Hessen',MV:'Mecklenburg-Vorpommern',NI:'Niedersachsen',NW:'Nordrhein-Westfalen',RP:'Rheinland-Pfalz',SL:'Saarland',SN:'Sachsen',ST:'Sachsen-Anhalt',SH:'Schleswig-Holstein',TH:'Thüringen'};
 const SETTLE_MODELS = {
   berliner:{label:'Berliner Modell', phases:['Grundphase (Elternteil anwesend, keine Trennung)','Erster Trennungsversuch','Stabilisierungsphase','Schlussphase']},
@@ -384,15 +437,16 @@ const SECTION_OF = {heute:'heute',kinder:'kinder',kind:'kinder',doku:'doku',beri
 
 /* ===== Daten & Speicherung ===== */
 const defaultData = () => ({version:2,
-  settings:{name:'',street:'',city:'',phone:'',email:'',jugendamt:'',bundesland:'',pauschale:400,vacationDays:30,lastBackup:'',hideInstallHint:false,
+  settings:{name:'',street:'',city:'',phone:'',email:'',jugendamt:'',bundesland:'',pauschale:400,pauschaleFrei:50,finCats:{einnahme:[],ausgabe:[]},vacationDays:30,lastBackup:'',hideInstallHint:false,
     nw:{title:'Stundennachweis',rounding:0,format:'dezimal',showTimes:true,showEmpty:true,footer:'Hiermit bestätigen wir die Richtigkeit der Angaben.'}},
-  children:[], attendance:[], logs:[], observations:[], finance:[], events:[], settlings:[], photos:[], substitutes:[], templates:null});
+  children:[], attendance:[], logs:[], observations:[], finance:[], events:[], settlings:[], photos:[], substitutes:[], freePlaces:[], templates:null});
 function normalize(d){
   if(!d || typeof d!=='object') d={};
   const b=defaultData(), out=Object.assign({}, b, d);
   out.settings=Object.assign({}, b.settings, d.settings||{});
   out.settings.nw=Object.assign({}, b.settings.nw, (d.settings||{}).nw||{});
-  for(const k of ['children','attendance','logs','observations','finance','events','settlings','photos','substitutes']) if(!Array.isArray(out[k])) out[k]=[];
+  const fc=(d.settings||{}).finCats||{}; out.settings.finCats={einnahme:Array.isArray(fc.einnahme)?fc.einnahme:[], ausgabe:Array.isArray(fc.ausgabe)?fc.ausgabe:[]};
+  for(const k of ['children','attendance','logs','observations','finance','events','settlings','photos','substitutes','freePlaces']) if(!Array.isArray(out[k])) out[k]=[];
   if(!Array.isArray(out.templates)) out.templates=DEFAULT_TEMPLATES.map(t=>Object.assign({id:uid()},t));
   out.version=2;
   return out;
@@ -563,7 +617,8 @@ function workdaysOfEvent(e, year){
 }
 
 /* ===== Zustand & Rendering ===== */
-const state = { view:'heute', date:todayISO(), childId:null, settlingId:null, docChild:'', docTab:'beob', planTab:'termine', nwTab:'einzeln',
+const state = { view:'heute', date:todayISO(), showOthers:false, childId:null, settlingId:null, docChild:'', docTab:'beob', planTab:'termine', nwTab:'einzeln',
+  finMonth:'', finCat:'', finChild:'', finQ:'', finAll:false, bookYm:'',
   month:todayISO().slice(0,7), nwChild:'', year:new Date().getFullYear(), planYear:new Date().getFullYear(), pfChild:'', tplId:null, tplChild:'', tplMonth:todayISO().slice(0,7), photoChild:null };
 const app = document.getElementById('app');
 function go(view, extra={}){ Object.assign(state, extra, {view}); render(); window.scrollTo(0,0); }
@@ -596,17 +651,35 @@ function banners(){
   if(db.children.length && (!s.lastBackup || daysBetween(s.lastBackup, todayISO())>7)){
     h+=`<div class="notice warn no-print spread"><span>💾 Deine Daten liegen nur auf diesem Gerät. ${s.lastBackup?`Letzte Sicherung: ${fmtDate(s.lastBackup)}.`:'Es wurde noch keine Sicherung erstellt.'}</span><button class="btn small" data-a="backup" data-p="1">Jetzt sichern</button></div>`;
   }
+  const od=db.finance.filter(overdue);
+  if(od.length) h+=`<div class="notice warn no-print spread"><span>💶 ${od.length} Zahlung${od.length>1?'en sind':' ist'} seit über 14 Tagen offen (${euro(sumAmt(od))}).</span><button class="btn small" data-a="nav" data-v="finanzen">Ansehen</button></div>`;
   return h;
 }
 
 /* ===== Ansicht: Heute ===== */
+// Regulärer Betreuungstag laut Vertrag (ohne Betreuungstage: Mo–Fr)
+const isCareDay = (c,d) => { const wd=parseISO(d).getDay(); return (c.careDays&&c.careDays.length) ? c.careDays.includes(wd) : (wd>0&&wd<6); };
+const plannedOn = (c,d) => isActive(c,d) && isCareDay(c,d) && !closureOn(d) && !holidayOn(d);
+const sleepingLog = (cid,d) => db.logs.find(l=>l.childId===cid && l.date===d && l.type==='schlaf' && l.time && !l.until);
+const presentIds = d => db.attendance.filter(a=>a.date===d && a.status==='anwesend' && !a.out && getChild(a.childId)).map(a=>a.childId);
+const missingPickups = () => { const t=todayISO(); return db.attendance.filter(a=>a.status==='anwesend' && a.in && !a.out && a.date<t && daysBetween(a.date,t)<=45 && getChild(a.childId)).sort((a,b)=>a.date.localeCompare(b.date)); };
+function usualPickup(cid){
+  const outs=db.attendance.filter(a=>a.childId===cid && a.out).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10).map(a=>toMin(a.out)).sort((a,b)=>a-b);
+  if(!outs.length) return ''; const m=outs[Math.floor(outs.length/2)]; return `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+}
+function pickupPersons(c){
+  const list=[];
+  (c.parents||[]).filter(p=>p.name).forEach(p=>list.push({name:p.name, rel:'sorgeberechtigt'}));
+  String(c.pickup||'').split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{ const [name,rel]=line.split(',').map(x=>x.trim()); if(name && !list.some(p=>p.name===name)) list.push({name, rel:rel||'abholberechtigt'}); });
+  return list;
+}
 function childCard(c, d){
   const a = att(c.id,d);
   const logs = db.logs.filter(l => l.childId===c.id && l.date===d).sort((x,y)=>(x.time||'').localeCompare(y.time||''));
-  const wd = parseISO(d).getDay();
-  const regular = !c.careDays || !c.careDays.length || c.careDays.includes(wd);
   const st = activeSettling(c.id);
-  let status, btns;
+  const isToday = d===todayISO();
+  const sl = a && a.status==='anwesend' && !a.out ? sleepingLog(c.id,d) : null;
+  let status, btns='';
   if(!a){
     status = `<span class="pill">noch nicht da</span>`;
     btns = `<button class="btn primary" data-a="checkin" data-id="${c.id}">Bringen</button><button class="btn" data-a="absent" data-id="${c.id}">Abwesend…</button>`;
@@ -614,29 +687,31 @@ function childCard(c, d){
     status = `<span class="pill warn">${esc(ATT_STATUS[a.status])}</span>`;
     btns = `<button class="btn small" data-a="editAtt" data-id="${a.id}">Ändern</button>`;
   } else if(!a.out){
-    status = `<span class="pill ok">da seit ${esc(a.in)}</span>`;
-    btns = `<button class="btn primary" data-a="checkout" data-id="${a.id}">Abholen</button><button class="btn ghost small" data-a="editAtt" data-id="${a.id}">Zeiten ✎</button>`;
+    status = sl ? `<span class="pill prim">😴 schläft seit ${esc(sl.time)}</span>` : `<span class="pill ok">da seit ${esc(a.in)}</span>`;
+    btns = `${sl?`<button class="btn accent" data-a="wake" data-id="${sl.id}">☀️ Aufgewacht</button>`:''}<button class="btn ${sl?'':'primary'}" data-a="checkout" data-id="${a.id}">Abholen</button><button class="btn ghost small" data-a="editAtt" data-id="${a.id}">Zeiten ✎</button>`;
   } else {
     status = `<span class="pill prim">${esc(a.in)}–${esc(a.out)} · ${fmtHM(durMin(a.in,a.out))}</span>`;
-    btns = `<button class="btn ghost small" data-a="editAtt" data-id="${a.id}">Zeiten ✎</button>`;
+    btns = `${a.pickedBy?`<span class="small ${a.pickedByOther?'warnt':'muted'}">abgeholt von ${esc(a.pickedBy)}${a.pickedByOther?' ⚠️':''}</span>`:''}<button class="btn ghost small" data-a="editAtt" data-id="${a.id}">Zeiten ✎</button>`;
   }
   const allergy = c.allergies ? `<div class="pill danger" style="margin-top:6px;white-space:normal">⚠️ ${esc(c.allergies)}</div>` : '';
-  const logHtml = logs.length ? `<ul class="loglist">${logs.map(l=>`<li data-a="editLog" data-id="${l.id}">${logLine(l)}</li>`).join('')}</ul>` : '';
+  const li = l => `<li data-a="editLog" data-id="${l.id}">${logLine(l)}</li>`;
+  const SHOW=3;
+  const logHtml = !logs.length ? '' : logs.length<=SHOW+1 ? `<ul class="loglist">${logs.map(li).join('')}</ul>`
+    : `<details class="morelogs"><summary>${logs.length-SHOW} frühere Einträge</summary><ul class="loglist">${logs.slice(0,-SHOW).map(li).join('')}</ul></details><ul class="loglist">${logs.slice(-SHOW).map(li).join('')}</ul>`;
   const canLog = a && a.status==='anwesend';
-  return `<div class="card ${!regular && !a ? 'dim':''}">
-    <div class="spread"><div class="kid-head">${avatar(c)}<div><div class="kid-name" data-a="openChild" data-id="${c.id}">${esc(childName(c))}</div><div class="small muted">${age(c.birthDate,d)}${!regular?' · kein regulärer Tag':''}${st?' · 🌱 Eingewöhnung':''}</div></div></div>${status}</div>
+  const qb = (attrs, icon, label) => `<button class="qb" ${attrs} title="${label}" aria-label="${label}"><i>${icon}</i>${label}</button>`;
+  const quick = canLog ? `<div class="quick">${Object.entries(LOGTYPES).map(([k,t])=>qb(`data-a="newLog" data-id="${c.id}" data-t="${k}"`, t.icon, {medikament:'Medizin',befinden:'Befinden'}[k]||t.label.split('/')[0])).join('')}
+      ${qb(`data-a="addPhotos" data-id="${c.id}"`,'📷','Foto')}${st?qb(`data-a="newSEntry" data-id="${st.id}"`,'🌱','Eingew.'):''}${qb(`data-a="report" data-id="${c.id}"`,'📋','Bericht')}</div>` : '';
+  return `<div class="card kidcard">
+    <div class="kid-top"><div class="kid-head">${avatar(c)}<div style="min-width:0"><div class="kid-name" data-a="openChild" data-id="${c.id}">${esc(childName(c))}</div><div class="small muted">${age(c.birthDate,d)}${!isCareDay(c,d)?' · kein regulärer Tag':''}${st?' · 🌱 Eingewöhnung':''}</div></div></div><div class="kid-status">${status}</div></div>
     ${allergy}
-    <div class="row" style="margin-top:10px">${btns}</div>
-    ${canLog ? `<div class="quick">${Object.entries(LOGTYPES).map(([k,t])=>`<button class="btn small" data-a="newLog" data-id="${c.id}" data-t="${k}" title="${t.label}">${t.icon} ${t.label.split('/')[0]}</button>`).join('')}
-      <button class="btn small" data-a="addPhotos" data-id="${c.id}">📷 Foto</button>
-      ${st?`<button class="btn small" data-a="newSEntry" data-id="${st.id}">🌱 Eingewöhnung</button>`:''}
-      <button class="btn small" data-a="report" data-id="${c.id}">📋 Tagesbericht</button></div>` : ''}
-    ${logHtml}
+    <div class="row kid-actions">${btns}</div>
+    ${quick}${logHtml}
   </div>`;
 }
 function logLine(l){
   const t=LOGTYPES[l.type]||LOGTYPES.notiz;
-  const time = l.until ? `${l.time}–${l.until}` : (l.time||'');
+  const time = l.until ? `${l.time}–${l.until}` : (l.type==='schlaf' && l.time ? `ab ${l.time}` : (l.time||''));
   return `${t.icon} <b>${esc(time)}</b> ${esc(t.label)}${l.detail?': '+esc(l.detail):''}${l.text?' – '+esc(l.text):''}`;
 }
 function welcome(){
@@ -651,27 +726,67 @@ function welcome(){
 }
 function eventNotice(e){
   const sub = e.substituteId ? getSub(e.substituteId) : null;
-  return `<div class="notice ${CLOSURE_TYPES.includes(e.type)?'warn':''}" data-a="editEvent" data-id="${e.id}" style="cursor:pointer">${EVTYPES[e.type]?.icon||'📅'} <b>${esc(e.title)}</b>${e.time?' · '+esc(e.time):''}${e.note?' – '+esc(e.note):''}${sub?`<div class="small">Vertretung: ${esc(sub.name)}${sub.phone?', '+esc(sub.phone):''}</div>`:''}</div>`;
+  return `<div class="notice ${CLOSURE_TYPES.includes(e.type)?'warn':''}" data-a="editEvent" data-id="${e.id}" style="cursor:pointer">${EVTYPES[e.type]?.icon||'📅'} <b>${CLOSURE_TYPES.includes(e.type)?'Geschlossen: ':''}${esc(e.title)}</b>${e.time?' · '+esc(e.time):''}${e.note?' – '+esc(e.note):''}${sub?`<div class="small">Vertretung: ${esc(sub.name)}${sub.phone?', '+esc(sub.phone):''}</div>`:''}</div>`;
 }
 function VIEW_heute(){
-  const d=state.date, isToday = d===todayISO();
+  const d=state.date, isToday = d===todayISO(), wd=parseISO(d).getDay();
   const kids = sortChildren(db.children.filter(c=>isActive(c,d)));
-  const evs = eventsOn(d), hol = holidayOn(d);
-  const present = kids.filter(c=>{const a=att(c.id,d); return a && a.status==='anwesend' && !a.out;}).length;
-  const came = kids.filter(c=>{const a=att(c.id,d); return a && a.status==='anwesend';}).length;
+  const evs = eventsOn(d), hol = holidayOn(d), clo = closureOn(d);
+  const shown = kids.filter(c=>plannedOn(c,d) || att(c.id,d)?.status==='anwesend');
+  const others = kids.filter(c=>!shown.includes(c));
+  const pres = presentIds(d);
+  const present = shown.filter(c=>pres.includes(c.id)).length;
+  const came = shown.filter(c=>{const a=att(c.id,d); return a && a.status==='anwesend';}).length;
+  const expected = shown.filter(c=>{const a=att(c.id,d); return !a || a.status==='anwesend';}).length;
   let h = `<div class="daybar no-print">
     <div class="daytitle"><strong>${fmtDateLong(d)}</strong>${isToday?'<span class="pill ok">heute</span>':'<button class="btn small" data-a="day" data-n="0">zu heute</button>'}</div>
     <div class="daynav"><button class="btn" data-a="day" data-n="-1" aria-label="Vortag">◀</button><input type="date" value="${d}" data-c="setDate" aria-label="Datum wählen"><button class="btn" data-a="day" data-n="1" aria-label="Folgetag">▶</button></div></div>`;
   h += banners();
+  const mp = missingPickups();
+  if(mp.length) h += `<div class="notice danger no-print spread"><span>⏰ <b>Abholzeit fehlt</b> bei ${mp.slice(0,4).map(a=>`${esc(getChild(a.childId).firstName)} (${WD[parseISO(a.date).getDay()]}, ${fmtDate(a.date).slice(0,6)})`).join(', ')}${mp.length>4?` und ${mp.length-4} weiteren`:''}. Ohne Abholzeit zählt der Tag im Stundennachweis mit 0 Stunden.</span><button class="btn small primary" data-a="fixPickups">Nachtragen</button></div>`;
   if(hol) h += `<div class="notice hol">🎉 Feiertag: <b>${esc(hol)}</b></div>`;
   h += evs.map(eventNotice).join('');
   if(!db.children.length) return h + welcome();
-  h += `<div class="stats"><div class="stat"><b>${present}</b><span>gerade da</span></div><div class="stat"><b>${came} / ${kids.length}</b><span>heute betreut</span></div>`;
+  if(shown.length){
+    h += `<div class="stats"><div class="stat"><b>${present}</b><span>gerade da</span></div><div class="stat"><b>${came} / ${expected}</b><span>heute betreut</span></div>`;
+  } else {
+    const why = clo ? 'Die Kindertagespflege ist heute geschlossen.' : hol ? 'Heute ist Feiertag.' : (wd===0||wd===6) ? 'Schönes Wochenende! 🛋️' : 'Heute ist kein Kind eingeplant.';
+    h += `<div class="card" style="text-align:center;padding:22px 16px"><div style="font-size:30px">${clo?'🔒':hol?'🎉':(wd===0||wd===6)?'🛋️':'🌤️'}</div><b>${why}</b>${kids.length?'<div class="small muted" style="margin-top:4px">Kommt doch ein Kind? Unten bei „Nicht eingeplant“ eintragen.</div>':''}</div><div class="stats">`;
+  }
   const upcoming = db.events.filter(e=>e.date>d).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
   if(upcoming.length) h += `<div class="stat wide" style="flex-basis:100%;min-width:220px;cursor:pointer" data-a="nav" data-v="planung"><span>Nächste Termine</span>${upcoming.map(e=>`<div class="small">${EVTYPES[e.type]?.icon||''} ${fmtDate(e.date)} – ${esc(e.title)}</div>`).join('')}</div>`;
   h += `</div>`;
-  h += kids.length ? `<div class="grid">${kids.map(c=>childCard(c,d)).join('')}</div>` : `<div class="card empty">An diesem Tag ist kein Kind in Betreuung.</div>`;
+  // Gruppeneinträge
+  const presKids = shown.filter(c=>pres.includes(c.id));
+  if(presKids.length>=2){
+    const sleeping = presKids.filter(c=>sleepingLog(c.id,d));
+    h += `<div class="card groupbar no-print"><div class="small muted" style="margin-bottom:6px">👥 Für mehrere Kinder eintragen (${presKids.length} da)</div><div class="row">
+      ${['essen','schlaf','wickeln','notiz'].map(k=>`<button class="btn small" data-a="groupLog" data-t="${k}">${LOGTYPES[k].icon} ${LOGTYPES[k].label.split('/')[0]}</button>`).join('')}
+      ${sleeping.length>=2?`<button class="btn small accent" data-a="wakeAll">☀️ Alle ${sleeping.length} aufgewacht</button>`:''}</div></div>`;
+  }
+  h += shown.length ? `<div class="grid">${shown.map(c=>childCard(c,d)).join('')}</div>` : '';
+  if(others.length){
+    const reason = c => { const a=att(c.id,d); return a ? ATT_STATUS[a.status] : clo ? 'geschlossen' : hol ? 'Feiertag' : 'kein Betreuungstag'; };
+    h += `<div class="card no-print"><div class="spread"><div><b>Nicht eingeplant</b><div class="small muted">${others.map(c=>`${esc(c.firstName)} (${reason(c)})`).join(', ')}</div></div><button class="btn small" data-a="toggleOthers">${state.showOthers?'Ausblenden':'Doch da? Eintragen'}</button></div></div>`;
+    if(state.showOthers) h += `<div class="grid">${others.map(c=>childCard(c,d)).join('')}</div>`;
+  }
+  if(!kids.length) h += `<div class="card empty">An diesem Tag ist kein Kind in Betreuung.</div>`;
   return h;
+}
+function pickupForm(a){
+  const c=getChild(a.childId), persons=pickupPersons(c);
+  return `<p style="margin-top:0"><b>${esc(c.firstName)}</b> wird jetzt abgeholt (${nowTime()} Uhr). Von wem?</p>
+    <div class="pickgrid">${persons.map(p=>`<button class="btn" data-a="pickBy" data-id="${a.id}" data-n="${esc(p.name)}"><b>${esc(p.name)}</b><span class="small muted">${esc(p.rel)}</span></button>`).join('')}</div>
+    <form data-f="pickOther" style="margin-top:14px"><input type="hidden" name="id" value="${a.id}">
+      <label>Andere Person<input name="name" autocomplete="off" placeholder="Name"></label>
+      <div class="notice warn small" style="margin:8px 0 0">Nicht als abholberechtigt hinterlegt. Bitte nur mit schriftlicher Erlaubnis der Eltern übergeben und ggf. den Ausweis zeigen lassen.</div>
+      <div class="form-actions"><button type="button" class="btn ghost left" data-a="pickBy" data-id="${a.id}" data-n="">Ohne Angabe</button><button type="button" class="btn" data-a="closeModal">Abbrechen</button><button class="btn primary">Andere Person</button></div></form>`;
+}
+function fixPickupsForm(){
+  const mp=missingPickups();
+  return `<form data-f="fixPickups"><p class="small muted" style="margin-top:0">Trage die Abholzeiten nach. Leere Felder bleiben offen. „Üblich“ ist die häufigste Abholzeit der letzten Tage.</p>
+    <div class="tablewrap"><table><tbody>${mp.map(a=>{ const c=getChild(a.childId), u=usualPickup(c.id); return `<tr><td><b>${esc(c.firstName)}</b><div class="small muted">${WD[parseISO(a.date).getDay()]}, ${fmtDate(a.date)} · gebracht ${esc(a.in)}</div>${u?`<button type="button" class="btn small" style="margin-top:4px" data-a="useTime" data-for="out_${a.id}" data-v="${u}">üblich: ${u}</button>`:''}</td><td style="width:120px"><input type="time" name="out_${a.id}" id="out_${a.id}" aria-label="Abholzeit"></td></tr>`; }).join('')}</tbody></table></div>
+    ${formActions()}</form>`;
 }
 
 /* ===== Ansicht: Kinder ===== */
@@ -713,7 +828,7 @@ function VIEW_kind(){
   <div class="grid">
     <div class="card"><h2>Betreuung</h2><dl class="info">
       ${line('Beginn', fmtDate(c.startDate))}${line('Ende', fmtDate(c.endDate))}
-      ${line('Std./Woche', c.hoursPerWeek)}${line('Betreuungstage', (c.careDays||[]).map(x=>WD[x]).join(', '))}
+      <dt>Std./Woche</dt><dd>${esc(c.hoursPerWeek)||'<span class="pill danger">fehlt</span>'}${(c.hoursHistory||[]).length>1?`<div class="small muted">${c.hoursHistory.slice().sort((a,b)=>a.from.localeCompare(b.from)).map(x=>`ab ${fmtDate(x.from)}: ${esc(String(x.hours).replace('.',','))}`).join(' · ')}</div>`:''}<div><button class="btn small" data-a="editHours" data-id="${c.id}" style="margin-top:4px">Stundenverlauf</button></div></dd>${line('Betreuungstage', (c.careDays||[]).map(x=>WD[x]).join(', '))}
       ${line('Betreuungszeiten', c.careTimes)}${line('Bewilligung', c.approval)}
       <dt>${MONTHS[parseISO(t).getMonth()]}</dt><dd>${fmtHM(monthMin)} an ${monthAtt.filter(a=>a.status==='anwesend').length} Tagen</dd>
     </dl></div>
@@ -728,6 +843,7 @@ function VIEW_kind(){
     <div class="card"><h2>Einwilligungen</h2>${CONSENTS.map(x=>`<div>${(c.consents||[]).includes(x)?'✅':'⬜'} ${esc(x)}</div>`).join('')}
       ${missingConsents.length?`<div class="small muted" style="margin-top:6px">${missingConsents.length} Einwilligung(en) nicht erteilt</div>`:''}</div>
   </div>
+  ${childFinanceCard(c)}
   ${c.notes?`<div class="card"><h2>Notizen</h2><div style="white-space:pre-wrap">${esc(c.notes)}</div></div>`:''}
   <div class="card"><div class="spread"><h2>🌱 Eingewöhnung</h2>${!activeSettling(c.id)?`<button class="btn small" data-a="newSettling" data-id="${c.id}">+ Eingewöhnung starten</button>`:''}</div>
     ${settlings.length?settlings.map(s=>`<div class="obs" data-a="openSettling" data-id="${s.id}"><div class="meta">${esc(SETTLE_MODELS[s.model]?.label)} · ab ${fmtDate(s.startDate)}</div>${s.status==='laufend'?`<span class="pill ok">läuft</span> ${s.entries.length} Tage protokolliert`:`<span class="pill prim">abgeschlossen ${fmtDate(s.endDate)}</span>`}</div>`).join(''):'<div class="muted small">Keine Eingewöhnung erfasst.</div>'}</div>
@@ -747,9 +863,12 @@ function childForm(c){
      ${fld('Vorname *','firstName',c.firstName,'text','required autocomplete="off"')}${fld('Nachname','lastName',c.lastName,'text','autocomplete="off"')}${fld('Geburtsdatum','birthDate',c.birthDate,'date')}
    </div></fieldset>
    <fieldset><legend>Betreuung</legend><div class="fields">
-     ${fld('Betreuungsbeginn','startDate',c.startDate,'date')}${fld('Betreuungsende','endDate',c.endDate,'date')}${fld('Stunden pro Woche','hoursPerWeek',c.hoursPerWeek,'number','min="0" max="60" step="0.5" inputmode="decimal"')}
+     ${fld('Betreuungsbeginn','startDate',c.startDate,'date')}${fld('Betreuungsende','endDate',c.endDate,'date')}${fld('Stunden pro Woche','hoursPerWeek',c.hoursPerWeek,'number','min="0" max="60" step="0.5" inputmode="decimal"')}${c.id?fld('Neue Stundenzahl gilt ab (nur bei Änderung)','hoursFrom','','date'):''}
      ${fld('Betreuungszeiten (z. B. Mo–Do 7:30–14:00)','careTimes',c.careTimes)}${fld('Bewilligung Jugendamt (Az./Zeitraum)','approval',c.approval)}
      <label class="full">Betreuungstage<span class="row">${[1,2,3,4,5,6].map(d=>`<label class="check"><input type="checkbox" name="careDays" value="${d}" ${(c.careDays||[]).includes(d)?'checked':''}>${WD[d]}</label>`).join('')}</span></label>
+   </div></fieldset>
+   <fieldset><legend>Zahlungen (Soll pro Monat)</legend><p class="small muted" style="margin:0 0 8px">Was du monatlich für dieses Kind erwartest. Daraus legt „Monat buchen“ in den Finanzen die offenen Posten an.</p><div class="fields">
+     ${FEE_KEYS.map(([k,,label])=>fld(label+' (€)','fee_'+k,fmtAmount((c.fees||{})[k]),'text','inputmode="decimal" autocomplete="off" placeholder="0,00"')).join('')}
    </div></fieldset>
    <fieldset><legend>Sorgeberechtigte</legend><div class="fields">
      ${[0,1].map(i=>fld(`Name ${i+1}`,`p${i}name`,p(i).name)+fld('Telefon',`p${i}phone`,p(i).phone,'tel')+fld('E-Mail',`p${i}email`,p(i).email,'email')).join('')}
@@ -1052,7 +1171,7 @@ function nachweisChild(c, ym){
   return `<div class="card page">
     <div class="spread" style="align-items:flex-start"><div><h2 style="margin-bottom:2px">${esc(cfg.title||'Stundennachweis')} ${monthLabel(ym)}</h2><div><b>${esc(childName(c))}</b>${c.birthDate?`, geb. ${fmtDate(c.birthDate)}`:''}</div>${c.approval?`<div class="small">Bewilligung/Az.: ${esc(c.approval)}</div>`:''}${db.settings.jugendamt?`<div class="small">${esc(db.settings.jugendamt)}</div>`:''}</div>${letterhead()}</div>
     <div class="tablewrap"><table style="margin-top:10px"><thead><tr><th>Datum</th>${cfg.showTimes?'<th>Bringzeit</th><th>Abholzeit</th>':''}<th class="num">Stunden</th><th>Bemerkung</th></tr></thead><tbody>${rows}</tbody>
-    <tfoot><tr><th colspan="${cols}">Summe: ${st.days} Betreuungstage${absTxt?` · ${esc(absTxt)}`:''}</th><th class="num">${fmtHoursCfg(st.min)}</th><th>${c.hoursPerWeek?`vereinbart: ${esc(c.hoursPerWeek)} Std./Woche`:''}</th></tr></tfoot></table></div>
+    <tfoot><tr><th colspan="${cols}">Summe: ${st.days} Betreuungstage${absTxt?` · ${esc(absTxt)}`:''}</th><th class="num">${fmtHoursCfg(st.min)}</th><th>${hoursAt(c,ym+'-01')?`vereinbart: ${String(hoursAt(c,ym+'-01')).replace('.',',')} Std./Woche`:''}</th></tr></tfoot></table></div>
     ${cfg.rounding?`<div class="small muted">Zeiten je Tag auf ${cfg.rounding} Minuten gerundet.</div>`:''}
     ${cfg.footer?`<p style="margin-top:16px">${esc(cfg.footer)}</p>`:''}
     <div class="sig"><div>Ort, Datum, Unterschrift Tagespflegeperson</div><div>Ort, Datum, Unterschrift Erziehungsberechtigte/r</div></div>
@@ -1118,42 +1237,219 @@ function VIEW_dokument(){
 }
 
 /* ===== Ansicht: Finanzen ===== */
+const isOpen = f => f.status==='offen';
+const isTaxFree = f => f.type==='einnahme' && TAXFREE_CATS.includes(f.category);
+const finCats = type => [...FIN_CATS[type], ...((db.settings.finCats||{})[type]||[]).filter(c=>c && !FIN_CATS[type].includes(c))];
+const catLabel = c => c + (TAXFREE_CATS.includes(c) ? ' (steuerfrei)' : '');
+const parseAmount = v => { let s=String(v??'').trim().replace(/[\s€]/g,''); if(!s) return NaN; if(s.includes(',')) s=s.replace(/\./g,'').replace(',','.'); const n=Number(s); return isFinite(n) ? Math.round(n*100)/100 : NaN; };
+const fmtAmount = n => (n==null || n==='' || !isFinite(+n)) ? '' : (+n).toFixed(2).replace('.',',').replace(',00','');
+const n2 = n => (n||0).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sumAmt = l => Math.round(l.reduce((s,f)=>s+(+f.amount||0),0)*100)/100;
+const periodLabel = f => f.period ? monthLabel(f.period) : fmtDate(f.date);
+const num = v => +String(v??'').replace(',','.') || 0;
+// Wochenstunden eines Kindes zu einem Datum (berücksichtigt den Stundenverlauf)
+function hoursAt(c, date){
+  const hist=(c.hoursHistory||[]).filter(x=>x.from).slice().sort((a,b)=>a.from.localeCompare(b.from));
+  if(!hist.length) return num(c.hoursPerWeek);
+  let v=hist[0].hours; for(const x of hist) if(x.from<=date) v=x.hours;
+  return num(v);
+}
 function pauschaleYear(y){
-  const rows=[]; let total=0; const rate=+db.settings.pauschale||0;
+  const rate=+db.settings.pauschale||0, frate=+db.settings.pauschaleFrei||0;
+  const rows=[], free=[], missing=[]; let total=0;
   for(const c of sortChildren(db.children)){
-    let months=0, sum=0; const f=Math.min((+c.hoursPerWeek||0)/40,1);
-    for(let m=1;m<=12;m++){ if(activeInMonth(c,`${y}-${pad(m)}`)){ months++; sum+=rate*f; } }
-    if(months){ rows.push({c,months,f,sum}); total+=sum; }
+    let months=0, sum=0, miss=false; const hrs=[];
+    for(let m=1;m<=12;m++){
+      const ym=`${y}-${pad(m)}`; if(!activeInMonth(c,ym)) continue;
+      const ref = c.startDate && c.startDate>ym+'-01' ? c.startDate : ym+'-01';
+      const h=hoursAt(c,ref); months++; if(!h) miss=true;
+      if(hrs[hrs.length-1]!==h) hrs.push(h);
+      sum += rate*Math.min(h,40)/40;
+    }
+    if(months){ sum=Math.round(sum*100)/100; rows.push({c,months,hrs,sum,miss}); total+=sum; if(miss) missing.push(c); }
   }
-  return {rows,total};
+  for(const fp of db.freePlaces){
+    let months=0; for(let m=1;m<=12;m++){ const ym=`${y}-${pad(m)}`; if(fp.from<=ym && (!fp.to || fp.to>=ym)) months++; }
+    if(months){ const sum=months*(+fp.count||1)*frate; free.push({fp,months,sum}); total+=sum; }
+  }
+  return {rows, free, missing, total:Math.round(total*100)/100};
+}
+function finYear(y){
+  const all=db.finance.filter(f=>f.date.startsWith(String(y)));
+  const paid=all.filter(f=>!isOpen(f));
+  const incTax=sumAmt(paid.filter(f=>f.type==='einnahme' && !isTaxFree(f)));
+  const incFree=sumAmt(paid.filter(isTaxFree));
+  const exp=sumAmt(paid.filter(f=>f.type==='ausgabe'));
+  const p=pauschaleYear(y);
+  const pDed=Math.min(p.total, Math.max(incTax,0));
+  return {all, paid, incTax, incFree, exp, p, pDed, capped:p.total>pDed, profitP:Math.round((incTax-pDed)*100)/100, profitE:Math.round((incTax-exp)*100)/100};
+}
+const openItems = () => db.finance.filter(isOpen).sort((a,b)=>a.date.localeCompare(b.date));
+const overdue = f => isOpen(f) && f.type==='einnahme' && daysBetween(f.date, todayISO())>14;
+// Erwartete Monatszahlungen laut Soll-Beträgen der Kinder
+function expectedFees(ym){
+  const out=[];
+  for(const c of sortChildren(db.children)){
+    if(!activeInMonth(c,ym)) continue;
+    for(const [k,cat,label] of FEE_KEYS){
+      const amt=parseAmount((c.fees||{})[k]); if(!(amt>0)) continue;
+      const exists=db.finance.some(f=>f.childId===c.id && f.category===cat && (f.period ? f.period===ym : f.date.startsWith(ym)));
+      out.push({c,k,cat,label,amt,exists});
+    }
+  }
+  return out;
+}
+function openBadge(f){
+  const d=daysBetween(f.date, todayISO());
+  if(f.type!=='einnahme') return '<span class="pill warn">offen</span>';
+  if(d>14) return `<span class="pill danger">seit ${d} Tagen offen</span>`;
+  if(d>=0) return '<span class="pill warn">fällig</span>';
+  return '<span class="pill">erwartet</span>';
+}
+function openTable(list, showChild=true){
+  return `<div class="tablewrap"><table><tbody>${list.map(f=>`<tr class="clickable" data-a="editFin" data-id="${f.id}">
+    <td class="wrap"><b>${esc(showChild && f.childId ? childName(getChild(f.childId)) : f.category)}</b><div class="small muted">${esc([showChild && f.childId ? f.category : '', periodLabel(f)].filter(Boolean).join(' · '))}</div>${openBadge(f)}</td>
+    <td class="num ${f.type==='einnahme'?'inc':'exp'}" style="white-space:nowrap">${f.type==='einnahme'?'+':'−'} ${euro(f.amount)}</td>
+    <td class="num" style="width:1%"><button class="btn small paidbtn" data-a="finPaid" data-id="${f.id}" aria-label="${f.type==='einnahme'?'Eingegangen':'Bezahlt'}">✓<span class="dt"> ${f.type==='einnahme'?'Eingegangen':'Bezahlt'}</span></button></td></tr>`).join('')}</tbody></table></div>`;
 }
 function VIEW_finanzen(){
-  const y=state.year;
-  const list=db.finance.filter(f=>f.date.startsWith(String(y))).sort((a,b)=>b.date.localeCompare(a.date));
-  const inc=list.filter(f=>f.type==='einnahme').reduce((s,f)=>s+f.amount,0);
-  const exp=list.filter(f=>f.type==='ausgabe').reduce((s,f)=>s+f.amount,0);
-  const p=pauschaleYear(y);
+  const y=state.year, t=todayISO(), F=finYear(y), p=F.p;
   const years=[...new Set([new Date().getFullYear(), ...db.finance.map(f=>+f.date.slice(0,4))])].sort((a,b)=>b-a);
-  let h=`<div class="spread"><h1>Finanzen</h1><div class="row"><select data-c="year" style="width:auto">${opts(years,y)}</select><button class="btn" data-a="csv">CSV-Export</button><button class="btn primary" data-a="newFin">+ Buchung</button></div></div>
-  <div class="stats"><div class="stat"><b>${euro(inc)}</b><span>Einnahmen ${y}</span></div><div class="stat"><b>${euro(exp)}</b><span>tatsächliche Ausgaben</span></div><div class="stat"><b>${euro(p.total)}</b><span>Pauschale (Schätzung)</span></div><div class="stat"><b>${euro(inc-Math.max(exp,p.total))}</b><span>Gewinn (grobe Schätzung)</span></div></div>
-  <div class="card"><h2>Buchungen ${y}</h2>`;
-  h += list.length ? `<div class="tablewrap"><table><thead><tr><th>Datum</th><th>Buchung</th><th class="num">Betrag</th></tr></thead><tbody>${list.map(f=>`<tr class="clickable" data-a="editFin" data-id="${f.id}"><td style="white-space:nowrap">${fmtDate(f.date)}</td><td><b>${esc(f.category)}</b><div class="small muted">${[f.text, f.childId?childName(getChild(f.childId)):''].filter(Boolean).map(esc).join(' · ')}</div></td><td class="num" style="color:${f.type==='einnahme'?'var(--ok)':'var(--danger)'};white-space:nowrap">${f.type==='einnahme'?'+':'−'} ${euro(f.amount)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">Noch keine Buchungen in ${y}.</div>`;
-  h += `</div><div class="card"><h2>Betriebsausgabenpauschale ${y}</h2>
-   <p class="small muted">Berechnung: ${euro(+db.settings.pauschale)} pro Kind und Monat bei 40 Std./Woche, anteilig bei weniger Stunden. Den Satz kannst du in den Einstellungen ändern. <b>Das ist nur eine Orientierung und keine Steuerberatung.</b> Bitte prüft die aktuellen Regeln mit eurer Steuerberatung oder dem Finanzamt. Wer die Pauschale nutzt, kann die tatsächlichen Ausgaben in der Regel nicht zusätzlich absetzen.</p>
-   ${p.rows.length?`<div class="tablewrap"><table><thead><tr><th>Kind</th><th class="num">Monate</th><th class="num">Std./Woche</th><th class="num">Pauschale</th></tr></thead><tbody>${p.rows.map(r=>`<tr><td>${esc(childName(r.c))}</td><td class="num">${r.months}</td><td class="num">${esc(r.c.hoursPerWeek||0)}</td><td class="num">${euro(r.sum)}</td></tr>`).join('')}</tbody><tfoot><tr><th colspan="3">Summe</th><th class="num">${euro(p.total)}</th></tr></tfoot></table></div>`:'<div class="empty">Keine Kinder in diesem Jahr.</div>'}
-  </div>`;
+  const open=openItems(), due=open.filter(f=>f.date<=t), later=open.filter(f=>f.date>t), openInc=due.filter(f=>f.type==='einnahme');
+  const curYm=t.slice(0,7), missingNow=expectedFees(curYm).filter(x=>!x.exists);
+  const isCur = y===new Date().getFullYear();
+  let h=`<div class="spread fhead"><h1>Finanzen</h1><div class="row"><select data-c="year" style="width:auto" aria-label="Jahr">${opts(years,y)}</select><button class="btn" data-a="bookMonth">📅 Monat buchen</button><button class="btn primary" data-a="newFin">+ Buchung</button></div></div>`;
+  if(missingNow.length) h+=`<div class="notice spread no-print"><span>📅 Für <b>${MONTHS[+curYm.slice(5)-1]}</b> sind ${missingNow.length} erwartete Zahlung${missingNow.length>1?'en':''} noch nicht angelegt.</span><button class="btn small primary" data-a="bookMonth">Jetzt anlegen</button></div>`;
+  if(p.missing.length) h+=`<div class="notice warn">⚠️ Bei ${p.missing.map(c=>`<b>${esc(c.firstName)}</b>`).join(', ')} fehlen die Wochenstunden (für ${y} ganz oder teilweise). Ohne Stunden wird dafür keine Pauschale berechnet.<div class="row" style="margin-top:6px">${p.missing.map(c=>`<button class="btn small" data-a="editChild" data-id="${c.id}">${esc(c.firstName)}: Stunden eintragen</button>`).join('')}</div></div>`;
+  h+=`<div class="stats">
+    <div class="stat"><b>${euro(F.incTax)}</b><span>Einnahmen ${y} (steuerpflichtig)</span></div>
+    <div class="stat"><b>${euro(F.exp)}</b><span>tatsächliche Ausgaben ${y}</span></div>
+    <div class="stat"><b>${euro(Math.min(F.profitP,F.profitE))}</b><span>Gewinn ${y} (günstigere Variante)</span></div>
+    <div class="stat"><b>${euro(sumAmt(openInc))}</b><span>${openInc.length} fällige Zahlung${openInc.length===1?'':'en'} offen</span></div></div>`;
+  // Offene Posten
+  if(open.length) h+=`<div class="card"><h2>Offene Posten</h2><p class="small muted" style="margin-top:-4px">Zählen erst ab Eingang zu den Einnahmen. ✓ bucht mit dem heutigen Datum.</p>${due.length?openTable(due):'<div class="muted small">Zurzeit ist nichts fällig. 👍</div>'}
+    ${later.length?`<details class="how"><summary>${later.length} erwartete Zahlung${later.length===1?'':'en'} mit späterem Datum</summary>${openTable(later)}</details>`:''}</div>`;
+  // Gewinn-Vergleich
+  const diff=Math.abs(F.profitP-F.profitE), betterP=F.profitP<F.profitE, betterE=F.profitE<F.profitP;
+  h+=`<div class="card"><h2>Gewinn-Vergleich ${y}</h2>
+    <div class="cmp">
+      <div class="cmpbox ${betterP?'best':''}"><div class="small muted">Mit Betriebsausgabenpauschale</div><b>${euro(F.profitP)}</b><div class="small">${euro(F.incTax)} Einnahmen − ${euro(F.pDed)} Pauschale${F.capped?' (begrenzt)':''}</div>${betterP?'<span class="pill ok" style="margin-top:4px">günstiger</span>':''}</div>
+      <div class="cmpbox ${betterE?'best':''}"><div class="small muted">Mit tatsächlichen Ausgaben (Einzelbelege)</div><b>${euro(F.profitE)}</b><div class="small">${euro(F.incTax)} Einnahmen − ${euro(F.exp)} Ausgaben</div>${betterE?'<span class="pill ok" style="margin-top:4px">günstiger</span>':''}</div>
+    </div>
+    <p style="margin:0 0 6px">${diff<0.005?'→ Beide Varianten ergeben denselben Gewinn.':`→ ${betterP?'Die <b>Pauschale</b>':'Der <b>Einzelnachweis</b>'} ergibt einen um <b>${euro(diff)}</b> niedrigeren Gewinn. Ein niedrigerer Gewinn bedeutet weniger Steuern und meist geringere Kranken- und Rentenbeiträge.`}</p>
+    ${F.capped?`<p class="small" style="margin:0 0 6px">ℹ️ Die berechnete Pauschale (${euro(p.total)}) ist höher als die Einnahmen. Sie darf nur bis zur Höhe der Einnahmen abgezogen werden und erzeugt keinen Verlust.</p>`:''}
+    ${F.incFree?`<p class="small" style="margin:0 0 6px">ℹ️ Nicht im Gewinn enthalten: <b>${euro(F.incFree)}</b> steuerfreie Erstattungen des Jugendamts (Unfall-, Alters-, Kranken- und Pflegeversicherung).</p>`:''}
+    ${isCur?`<p class="small muted" style="margin:0 0 6px">Stand ${fmtDate(t)}: Das Jahr ist noch nicht abgeschlossen, offene Posten sind nicht enthalten.</p>`:''}
+    <p class="small muted" style="margin:0">Man entscheidet sich für <b>eine</b> Variante: Pauschale und tatsächliche Ausgaben können nicht zusammen abgesetzt werden. Das ist eine Orientierung und keine Steuerberatung, bitte mit Steuerberatung oder Finanzamt abstimmen.</p></div>`;
+  // Pauschale
+  const rate=+db.settings.pauschale||0, frate=+db.settings.pauschaleFrei||0;
+  h+=`<div class="card"><div class="spread"><h2>Betriebsausgabenpauschale ${y}</h2><button class="btn small" data-a="newFree">+ Freihalteplatz</button></div>
+   ${p.rows.length||p.free.length?`<div class="tablewrap"><table><thead><tr><th>Kind</th><th class="num">Monate</th><th class="num">Std./Woche</th><th class="num">Pauschale</th></tr></thead><tbody>
+     ${p.rows.map(r=>`<tr><td>${esc(childName(r.c))}${r.miss?' <span class="pill danger">Stunden fehlen</span>':''}</td><td class="num">${r.months}</td><td class="num">${r.hrs.map(x=>String(x).replace('.',',')).join(' → ')}</td><td class="num">${euro(r.sum)}</td></tr>`).join('')}
+     ${p.free.map(r=>`<tr class="clickable" data-a="editFree" data-id="${r.fp.id}"><td>Freihalteplatz${(+r.fp.count||1)>1?` × ${+r.fp.count}`:''}${r.fp.note?`<div class="small muted">${esc(r.fp.note)}</div>`:''}</td><td class="num">${r.months}</td><td class="num">–</td><td class="num">${euro(r.sum)}</td></tr>`).join('')}
+   </tbody><tfoot><tr><th colspan="3">Summe Pauschale</th><th class="num">${euro(p.total)}</th></tr>${F.capped?`<tr><th colspan="3">davon abziehbar (höchstens die Einnahmen)</th><th class="num">${euro(F.pDed)}</th></tr>`:''}</tfoot></table></div>`:'<div class="empty">Keine Kinder in diesem Jahr.</div>'}
+   <details class="how"><summary>So wird gerechnet</summary>
+     <p>Je Kind und Monat <b>${euro(rate)} × Wochenstunden ÷ 40</b> (höchstens 40 Stunden). Beispiel: 30 Std./Woche = ${euro(rate*30/40)} im Monat. Für jeden Freihalteplatz kommen ${euro(frate)} pro Monat dazu.</p>
+     <p>Gezählt wird jeder Monat, in dem das Kind laut Betreuungsbeginn und -ende betreut wurde. Maßgeblich sind die Wochenstunden zu Monatsbeginn (bzw. am ersten Betreuungstag). Ändern sich die Stunden, trage beim Kind ein, ab wann die neuen Stunden gelten.</p>
+     <p>Die Pauschale darf höchstens so hoch sein wie die steuerpflichtigen Einnahmen. Grundlage: BMF-Schreiben vom 6. April 2023. Die Sätze kannst du in den Einstellungen ändern. Ob die Pauschale in eurem Fall genutzt werden darf (z. B. bei angemieteten Räumen), klärt bitte mit eurer Steuerberatung.</p>
+   </details></div>`;
+  // Monatsübersicht
+  const lastM = isCur ? new Date().getMonth()+1 : 12;
+  const mrows=[]; for(let m=1;m<=lastM;m++){ const ym=`${y}-${pad(m)}`; const l=F.paid.filter(f=>f.date.startsWith(ym)); const inc=sumAmt(l.filter(f=>f.type==='einnahme')), ex=sumAmt(l.filter(f=>f.type==='ausgabe')); const op=F.all.filter(f=>isOpen(f)&&f.date.startsWith(ym)).length; mrows.push({m,ym,inc,ex,op}); }
+  const tIn=sumAmt(F.paid.filter(f=>f.type==='einnahme')), tEx=F.exp;
+  h+=`<div class="card"><h2>Monatsübersicht ${y}</h2><div class="tablewrap"><table class="mtab"><thead><tr><th>Monat</th><th class="num">Einnahmen</th><th class="num">Ausgaben</th><th class="num">Saldo</th></tr></thead><tbody>
+    ${mrows.reverse().map(r=>`<tr class="clickable" data-a="finMonthSel" data-m="${pad(r.m)}"><td>${MONTHS[r.m-1]}${r.op?` <span class="pill warn">${r.op} offen</span>`:''}</td><td class="num inc">${n2(r.inc)}</td><td class="num exp">${n2(r.ex)}</td><td class="num"><b>${n2(r.inc-r.ex)}</b></td></tr>`).join('')}
+    </tbody><tfoot><tr><th>Summe</th><th class="num">${n2(tIn)}</th><th class="num">${n2(tEx)}</th><th class="num">${n2(tIn-tEx)}</th></tr></tfoot></table></div>
+    <p class="small muted" style="margin:6px 0 0">Beträge in Euro. Nur eingegangene bzw. bezahlte Beträge, inklusive steuerfreier Erstattungen. Antippen zeigt die Buchungen des Monats.</p></div>`;
+  // Buchungen mit Filter
+  const q=state.finQ.trim().toLowerCase();
+  const list=F.all.filter(f=>{
+    if(state.finMonth && f.date.slice(5,7)!==state.finMonth) return false;
+    if(state.finChild && f.childId!==state.finChild) return false;
+    const fc=state.finCat;
+    if(fc==='t:einnahme' && f.type!=='einnahme') return false;
+    if(fc==='t:ausgabe' && f.type!=='ausgabe') return false;
+    if(fc==='t:offen' && !isOpen(f)) return false;
+    if(fc==='t:frei' && !isTaxFree(f)) return false;
+    if(fc && !fc.startsWith('t:') && f.category!==fc) return false;
+    if(q && ![f.category,f.text,f.childId?childName(getChild(f.childId)):'',fmtDate(f.date),String(f.amount).replace('.',',')].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a,b)=>b.date.localeCompare(a.date));
+  const filtered = state.finMonth||state.finCat||state.finChild||q;
+  const lp=list.filter(f=>!isOpen(f));
+  const kids=sortChildren(db.children.filter(c=>F.all.some(f=>f.childId===c.id)));
+  const catOpts=[['t:einnahme','Nur Einnahmen'],['t:ausgabe','Nur Ausgaben'],['t:offen','Nur offene Posten'],['t:frei','Nur steuerfreie Erstattungen'],...[...new Set([...finCats('einnahme'),...finCats('ausgabe'),...F.all.map(f=>f.category)])].map(c=>[c,catLabel(c)])];
+  h+=`<div class="card" id="finList"><div class="spread"><h2>Buchungen ${y}</h2><button class="btn small" data-a="csv">CSV-Export</button></div>
+    <div class="filters no-print">
+      <select data-c="finMonth" aria-label="Monat"><option value="">Alle Monate</option>${opts(MONTHS.map((m,i)=>[pad(i+1),m]), state.finMonth)}</select>
+      <select data-c="finCat" aria-label="Kategorie"><option value="">Alle Kategorien</option>${opts(catOpts, state.finCat)}</select>
+      <select data-c="finChild" aria-label="Kind"><option value="">Alle Kinder</option>${opts(kids.map(c=>[c.id,childName(c)]), state.finChild)}</select>
+      <input type="search" data-c="finQ" value="${esc(state.finQ)}" placeholder="Suchen …" aria-label="Suchen" enterkeyhint="search">
+    </div>
+    <div class="spread small muted" style="margin-bottom:6px"><span>${list.length} Buchung${list.length===1?'':'en'} · <span class="inc">+ ${euro(sumAmt(lp.filter(f=>f.type==='einnahme')))}</span> · <span class="exp">− ${euro(sumAmt(lp.filter(f=>f.type==='ausgabe')))}</span></span>${filtered?'<button class="btn small" data-a="finReset">Filter zurücksetzen</button>':''}</div>`;
+  const LIMIT=25, shown=state.finAll||filtered ? list : list.slice(0,LIMIT);
+  h += list.length ? `<div class="tablewrap"><table><thead><tr><th>Datum</th><th>Buchung</th><th class="num">Betrag</th></tr></thead><tbody>${shown.map(f=>`<tr class="clickable${isOpen(f)?' dim':''}" data-a="editFin" data-id="${f.id}"><td style="white-space:nowrap"><span class="dlong">${fmtDate(f.date)}</span><span class="dshort">${fmtDate(f.date).slice(0,6)}</span></td><td class="wrap"><b>${esc(f.category)}</b>${isTaxFree(f)?' <span class="pill prim">steuerfrei</span>':''}${isOpen(f)?' <span class="pill warn">offen</span>':''}<div class="small muted">${[f.text, f.childId?childName(getChild(f.childId)):''].filter(Boolean).map(esc).join(' · ')}</div></td><td class="num ${f.type==='einnahme'?'inc':'exp'}" style="white-space:nowrap">${f.type==='einnahme'?'+':'−'} ${euro(f.amount)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">${filtered?'Keine Buchungen für diesen Filter.':`Noch keine Buchungen in ${y}.`}</div>`;
+  if(shown.length<list.length) h += `<button class="btn" style="width:100%;margin-top:8px" data-a="finShowAll">Alle ${list.length} Buchungen anzeigen</button>`;
+  h += `</div>`;
   return h;
 }
 function finForm(f){
   f = f || {date:todayISO(), type:'einnahme', category:FIN_CATS.einnahme[0]};
-  const cats=[...FIN_CATS.einnahme.map(c=>['einnahme|'+c,'Einnahme: '+c]), ...FIN_CATS.ausgabe.map(c=>['ausgabe|'+c,'Ausgabe: '+c])];
-  return `<form data-f="fin"><input type="hidden" name="id" value="${esc(f.id||'')}"><div class="fields">
+  const catSel = type => { const list=finCats(type); if(f.type===type && f.category && !list.includes(f.category)) list.push(f.category);
+    return `<label class="cat-${type}">Kategorie<select name="cat_${type}">${opts(list.map(c=>[c,catLabel(c)]), f.type===type?f.category:'')}</select></label>`; };
+  return `<form data-f="fin" data-type="${f.type}"><input type="hidden" name="id" value="${esc(f.id||'')}">
+    <div class="seg" role="radiogroup" aria-label="Art"><label class="seg-einnahme"><input type="radio" name="type" value="einnahme" data-c="finType" ${f.type==='einnahme'?'checked':''}>＋ Einnahme</label><label class="seg-ausgabe"><input type="radio" name="type" value="ausgabe" data-c="finType" ${f.type==='ausgabe'?'checked':''}>− Ausgabe</label></div>
+    <div class="fields">
+    ${fld('Betrag in €','amount',fmtAmount(f.amount),'text','required inputmode="decimal" autocomplete="off" placeholder="0,00"')}
     ${fld('Datum','date',f.date,'date','required')}
-    <label>Kategorie<select name="cat">${opts(cats, f.type+'|'+f.category)}</select></label>
-    ${fld('Betrag in €','amount',f.amount!=null?String(f.amount):'','number','required min="0" step="0.01" inputmode="decimal"')}
+    ${catSel('einnahme')}${catSel('ausgabe')}
     <label>Kind (optional)<select name="childId"><option value=""></option>${childOpts(f.childId)}</select></label>
     ${fld('Beschreibung','text',f.text)}
+    <label class="check full"><input type="checkbox" name="open" ${isOpen(f)?'checked':''}>Noch offen: erwartet, aber noch nicht eingegangen bzw. bezahlt</label>
+    ${f.period?`<div class="small muted full">Gehört zum Monat ${monthLabel(f.period)}</div>`:''}
   </div>${formActions('delFin', f.id)}</form>`;
+}
+function bookMonthForm(ym){
+  const list=expectedFees(ym); const todo=list.filter(x=>!x.exists);
+  let h=`<form data-f="bookMonth"><p class="small muted" style="margin-top:0">Legt die monatlichen Zahlungen aus den Soll-Beträgen der Kinder als <b>offene Posten</b> an. Sobald das Geld da ist, tippst du auf „✓ Eingegangen“.</p>
+    <div class="fields"><label>Monat<input type="month" name="ym" value="${ym}" data-c="bookYm" required></label></div>`;
+  if(!list.length) h+=`<div class="empty">Für ${monthLabel(ym)} sind keine Soll-Beträge hinterlegt.<br>Trage sie beim Kind unter <b>Bearbeiten → Zahlungen</b> ein.</div>`;
+  else h+=`<div class="tablewrap" style="margin-top:10px"><table><tbody>${list.map(x=>`<tr${x.exists?' class="dim"':''}><td style="width:1%"><input type="checkbox" name="fee" value="${x.c.id}|${x.k}" ${x.exists?'disabled':'checked'} aria-label="${esc(childName(x.c)+' '+x.label)}"></td><td><b>${esc(x.c.firstName)}</b><div class="small muted">${esc(x.label)}${x.exists?' · bereits angelegt':''}</div></td><td style="width:110px"><input name="amt_${x.c.id}_${x.k}" value="${fmtAmount(x.amt)}" inputmode="decimal" ${x.exists?'disabled':''} aria-label="Betrag"></td></tr>`).join('')}</tbody></table></div>
+    <label class="check" style="margin-top:8px"><input type="checkbox" name="paid">Bereits eingegangen (nicht als offen anlegen)</label>`;
+  h+=`<div class="form-actions"><button type="button" class="btn" data-a="closeModal">Abbrechen</button><button class="btn primary" ${todo.length?'':'disabled'}>${todo.length} Zahlung${todo.length===1?'':'en'} anlegen</button></div></form>`;
+  return h;
+}
+function freeForm(fp){
+  fp = fp || {from:todayISO().slice(0,7), to:'', count:1, note:''};
+  return `<form data-f="free"><input type="hidden" name="id" value="${esc(fp.id||'')}">
+    <p class="small muted" style="margin-top:0">Ein Freihalteplatz ist ein Platz, den du z. B. für Vertretungskinder freihältst. Dafür werden ${euro(+db.settings.pauschaleFrei||0)} pro Monat zusätzlich als Pauschale angesetzt.</p>
+    <div class="fields">
+    <label>von (Monat)<input type="month" name="from" value="${esc(fp.from)}" required></label>
+    <label>bis (Monat, optional)<input type="month" name="to" value="${esc(fp.to)}"></label>
+    ${fld('Anzahl Plätze','count',fp.count,'number','min="1" max="5" step="1" inputmode="numeric" required')}
+    ${fld('Notiz','note',fp.note)}
+  </div>${formActions('delFree', fp.id)}</form>`;
+}
+function hoursForm(c){
+  const hist=(c.hoursHistory||[]).slice().sort((a,b)=>a.from.localeCompare(b.from));
+  const rows=[...hist, {from:'',hours:''}];
+  return `<form data-f="hours"><input type="hidden" name="id" value="${c.id}">
+    <p class="small muted" style="margin-top:0">Hier steht, ab wann welche Wochenstunden galten. Das wird für die Betriebsausgabenpauschale genutzt. Leere Zeilen werden ignoriert.</p>
+    <div class="tablewrap"><table><thead><tr><th>gilt ab</th><th>Std./Woche</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td><input type="date" name="hf_${i}" value="${esc(r.from)}" aria-label="gilt ab"></td><td><input name="hh_${i}" value="${esc(String(r.hours).replace('.',','))}" inputmode="decimal" aria-label="Stunden"></td></tr>`).join('')}</tbody></table></div>
+    <input type="hidden" name="n" value="${rows.length}">
+  ${formActions()}</form>`;
+}
+function childFinanceCard(c){
+  const y=String(new Date().getFullYear());
+  const fees=FEE_KEYS.map(([k,,label])=>[label, parseAmount((c.fees||{})[k])]).filter(x=>x[1]>0);
+  const mine=db.finance.filter(f=>f.childId===c.id);
+  const got=mine.filter(f=>!isOpen(f) && f.type==='einnahme' && f.date.startsWith(y));
+  const byCat={}; got.forEach(f=>byCat[f.category]=(byCat[f.category]||0)+f.amount);
+  const open=mine.filter(isOpen).sort((a,b)=>a.date.localeCompare(b.date));
+  return `<div class="card"><div class="spread"><h2>💶 Zahlungen</h2><button class="btn small" data-a="editChild" data-id="${c.id}">Soll-Beträge ändern</button></div>
+    ${fees.length?`<dl class="info">${fees.map(([l,a])=>`<dt>${esc(l)}</dt><dd>${euro(a)} / Monat</dd>`).join('')}</dl>`:'<div class="muted small">Keine monatlichen Soll-Beträge hinterlegt.</div>'}
+    <h3>Eingegangen ${y}</h3>${Object.keys(byCat).length?`<dl class="info">${Object.entries(byCat).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${euro(v)}</dd>`).join('')}</dl>`:'<div class="muted small">Noch nichts.</div>'}
+    ${open.length?`<h3>Offen</h3>${openTable(open,false)}`:''}</div>`;
 }
 
 /* ===== Ansicht: Mehr & Einstellungen ===== */
@@ -1174,6 +1470,9 @@ function VIEW_einstellungen(){
     <label>Bundesland (für Feiertage)<select name="bundesland">${opts(Object.entries(BUNDESLAENDER),s.bundesland)}</select></label>
     ${fld('Schließtage-Kontingent pro Jahr','vacationDays',s.vacationDays,'number','min="0" step="1" inputmode="numeric"')}
     ${fld('Betriebsausgabenpauschale je Kind/Monat (€, bei 40 Std./Woche)','pauschale',s.pauschale,'number','min="0" step="1" inputmode="numeric"')}
+    ${fld('Pauschale je Freihalteplatz/Monat (€)','pauschaleFrei',s.pauschaleFrei,'number','min="0" step="1" inputmode="numeric"')}
+    ${fld('Eigene Einnahme-Kategorien (eine pro Zeile)','finCatsIn',(s.finCats.einnahme||[]).join('\n'),'textarea')}
+    ${fld('Eigene Ausgabe-Kategorien (eine pro Zeile)','finCatsOut',(s.finCats.ausgabe||[]).join('\n'),'textarea')}
   </div><div class="form-actions"><button class="btn primary">Speichern</button></div></form></div>
   <div class="card"><h2>Datensicherung</h2>
     <p>Alle Daten (${size} KB Text, ${db.photos.length} Fotos<span id="storageInfo"></span>) liegen <b>nur auf diesem Gerät in diesem Browser</b>. Erstelle regelmäßig eine Sicherung und bewahre sie gut auf, zum Beispiel in iCloud Drive oder auf dem PC. Die Datei enthält persönliche Daten der Kinder!</p>
@@ -1207,17 +1506,22 @@ function attForm(a, childId, date){
     <p><b>${esc(childName(c))}</b> · ${fmtDateLong(a.date)}</p>
     <div class="fields">
       <label>Status<select name="status">${opts(Object.entries(ATT_STATUS), a.status)}</select></label>
+      ${!a.id && a.status!=='anwesend' ? fld('bis einschließlich (für mehrere Tage)','until','','date',`min="${esc(a.date)}"`) : ''}
       ${fld('Gebracht um','in',a.in,'time')}${fld('Abgeholt um','out',a.out,'time')}
+      ${a.id && a.status==='anwesend' ? fld('Abgeholt von','pickedBy',a.pickedBy) : ''}
       ${fld('Bemerkung','note',a.note)}
     </div>${formActions('delAtt', a.id, 'Eintrag löschen')}</form>`;
 }
-function logForm(l){
+function logForm(l, group){
   const t=LOGTYPES[l.type]||LOGTYPES.notiz; const c=getChild(l.childId);
-  return `<form data-f="log"><input type="hidden" name="id" value="${esc(l.id||'')}"><input type="hidden" name="childId" value="${esc(l.childId)}"><input type="hidden" name="date" value="${esc(l.date)}"><input type="hidden" name="type" value="${esc(l.type)}">
-    <p><b>${esc(childName(c))}</b> · ${fmtDate(l.date)}</p>
+  const pres=sortChildren(presentIds(l.date).map(getChild));
+  const pick = !l.id && (group || pres.length>1) ? pres : null;
+  const checked = id => group ? group.includes(id) : id===l.childId;
+  return `<form data-f="log"><input type="hidden" name="id" value="${esc(l.id||'')}"><input type="hidden" name="childId" value="${esc(l.childId||'')}"><input type="hidden" name="date" value="${esc(l.date)}"><input type="hidden" name="type" value="${esc(l.type)}">
+    ${pick && pick.length ? `<fieldset><legend>Für welche Kinder? · ${fmtDate(l.date)}</legend><div class="kidlist">${pick.map(k=>`<label class="check"><input type="checkbox" name="kids" value="${k.id}" ${checked(k.id)?'checked':''}>${esc(k.firstName)}</label>`).join('')}</div></fieldset>` : `<p><b>${esc(childName(c))}</b> · ${fmtDate(l.date)}</p>`}
     <div class="fields">
       ${fld(l.type==='schlaf'?'Eingeschlafen':'Uhrzeit','time',l.time,'time','required')}
-      ${l.type==='schlaf'?fld('Aufgewacht','until',l.until,'time'):''}
+      ${l.type==='schlaf'?fld('Aufgewacht (leer lassen, solange das Kind schläft)','until',l.until,'time'):''}
       ${t.details.length?`<label>Auswahl<select name="detail"><option value=""></option>${opts(t.details,l.detail)}</select></label>`:''}
       ${fld(l.type==='medikament'?'Medikament, Dosis (nur mit schriftlicher Vollmacht!)':l.type==='essen'?'Was gab es?':'Notiz','text',l.text,'textarea','rows="3"')}
     </div>${formActions('delLog', l.id)}</form>`;
@@ -1226,12 +1530,14 @@ function dailyReport(c, d){
   const a=att(c.id,d);
   const logs=db.logs.filter(l=>l.childId===c.id&&l.date===d).sort((x,y)=>(x.time||'').localeCompare(y.time||''));
   let t=`Tagesbericht für ${c.firstName} – ${fmtDateLong(d)}\n\n`;
-  if(a && a.status==='anwesend') t+=`Gebracht: ${a.in||'–'}${a.out?` · Abgeholt: ${a.out}`:''}\n`;
-  for(const l of logs){ const lt=LOGTYPES[l.type]||LOGTYPES.notiz; t+=`${lt.icon} ${l.until?`${l.time}–${l.until}`:l.time} ${lt.label}${l.detail?': '+l.detail:''}${l.text?' – '+l.text:''}\n`; }
+  if(a && a.status==='anwesend') t+=`Gebracht: ${a.in||'–'}${a.out?` · Abgeholt: ${a.out}${a.pickedBy?' von '+a.pickedBy:''}`:''}\n`;
+  for(const l of logs){ const lt=LOGTYPES[l.type]||LOGTYPES.notiz; t+=`${lt.icon} ${l.until?`${l.time}–${l.until}`:l.type==='schlaf'?`seit ${l.time}`:l.time} ${lt.label}${l.detail?': '+l.detail:''}${l.text?' – '+l.text:''}\n`; }
   if(!logs.length) t+='(noch keine Einträge)\n';
   t+=`\nLiebe Grüße${db.settings.name?'\n'+db.settings.name:''}`;
   return t;
 }
+
+function endSleep(a){ const l=sleepingLog(a.childId,a.date); if(l) l.until=toMin(a.out)>=toMin(l.time)?a.out:l.time; }
 
 /* ===== Fotos hinzufügen ===== */
 async function handlePhotos(files){
@@ -1259,7 +1565,7 @@ const ACTIONS = {
   tab: el => { state[el.dataset.k]=el.dataset.v; if(el.dataset.go) go(el.dataset.go); else render(); },
   closeModal,
   hideInstall: () => { db.settings.hideInstallHint=true; save(); render(); },
-  day: el => { const n=+el.dataset.n; state.date = n===0 ? todayISO() : addDays(state.date,n); render(); },
+  day: el => { const n=+el.dataset.n; state.date = n===0 ? todayISO() : addDays(state.date,n); state.showOthers=false; render(); },
   openChild: el => go('kind',{childId:el.dataset.id}),
   newChild: () => openModal('Kind anlegen', childForm()),
   editChild: el => openModal('Kind bearbeiten', childForm(getChild(el.dataset.id))),
@@ -1283,8 +1589,21 @@ const ACTIONS = {
   checkout: el => {
     const a=db.attendance.find(x=>x.id===el.dataset.id);
     if(state.date!==todayISO()) return openModal('Anwesenheit', attForm(a));
-    a.out=nowTime(); save(); render(); toast(`${getChild(a.childId).firstName} wurde abgeholt`);
+    const c=getChild(a.childId);
+    if(pickupPersons(c).length) return openModal('Wer holt ab?', pickupForm(a));
+    a.out=nowTime(); endSleep(a); save(); render(); toast(`${c.firstName} wurde abgeholt`);
   },
+  pickBy: el => {
+    const a=db.attendance.find(x=>x.id===el.dataset.id); if(!a) return;
+    a.out=nowTime(); a.pickedBy=el.dataset.n||''; a.pickedByOther=false; endSleep(a);
+    save(); closeModal(); render(); toast(`${getChild(a.childId).firstName} wurde abgeholt${a.pickedBy?' von '+a.pickedBy:''}`);
+  },
+  wake: el => { const l=db.logs.find(x=>x.id===el.dataset.id); if(!l) return; l.until=l.date===todayISO()?nowTime():l.time; if(toMin(l.until)<toMin(l.time)) l.until=l.time; save(); render(); toast(`${getChild(l.childId).firstName} ist aufgewacht ☀️`); },
+  wakeAll: () => { const d=state.date, t=nowTime(); let n=0; presentIds(d).forEach(cid=>{ const l=sleepingLog(cid,d); if(l){ l.until=toMin(t)>=toMin(l.time)?t:l.time; n++; } }); save(); render(); toast(`${n} Kinder aufgewacht ☀️`); },
+  groupLog: el => { const ids=presentIds(state.date); openModal(LOGTYPES[el.dataset.t].icon+' '+LOGTYPES[el.dataset.t].label+' – mehrere Kinder', logForm({childId:'', date:state.date, type:el.dataset.t, time:nowTime()}, ids)); },
+  toggleOthers: () => { state.showOthers=!state.showOthers; render(); },
+  fixPickups: () => openModal('Abholzeiten nachtragen', fixPickupsForm()),
+  useTime: el => { const i=document.getElementById(el.dataset.for); if(i) i.value=el.dataset.v; },
   absent: el => openModal('Abwesenheit eintragen', attForm({childId:el.dataset.id, date:state.date, status:closureOn(state.date)?'schliesstag':'krank', in:'', out:''})),
   editAtt: el => openModal('Anwesenheit', attForm(db.attendance.find(x=>x.id===el.dataset.id))),
   nwEdit: el => { const a=att(el.dataset.id, el.dataset.d); openModal('Anwesenheit', attForm(a||null, el.dataset.id, el.dataset.d)); },
@@ -1352,9 +1671,18 @@ const ACTIONS = {
   newFin: () => openModal('Buchung', finForm()),
   editFin: el => openModal('Buchung', finForm(db.finance.find(x=>x.id===el.dataset.id))),
   delFin: el => { if(!confirm('Buchung löschen?')) return; db.finance=db.finance.filter(x=>x.id!==el.dataset.id); save(); closeModal(); render(); },
+  finPaid: el => { const f=db.finance.find(x=>x.id===el.dataset.id); if(!f) return; f.status=''; f.date=todayISO(); save(); render(); toast(`Gebucht am ${fmtDate(f.date)}: ${euro(f.amount)}`); },
+  finMonthSel: el => { state.finMonth=el.dataset.m; render(); document.getElementById('finList')?.scrollIntoView({behavior:'smooth', block:'start'}); },
+  finReset: () => { Object.assign(state,{finMonth:'',finCat:'',finChild:'',finQ:'',finAll:false}); render(); },
+  finShowAll: () => { state.finAll=true; render(); },
+  bookMonth: () => { state.bookYm=todayISO().slice(0,7); openModal('Monat buchen', bookMonthForm(state.bookYm)); },
+  newFree: () => openModal('Freihalteplatz', freeForm()),
+  editFree: el => openModal('Freihalteplatz', freeForm(db.freePlaces.find(x=>x.id===el.dataset.id))),
+  delFree: el => { if(!confirm('Freihalteplatz löschen?')) return; db.freePlaces=db.freePlaces.filter(x=>x.id!==el.dataset.id); save(); closeModal(); render(); },
+  editHours: el => openModal('Stundenverlauf', hoursForm(getChild(el.dataset.id))),
   csv: () => {
-    const y=String(state.year); const rows=[['Datum','Art','Kategorie','Beschreibung','Kind','Betrag']];
-    db.finance.filter(f=>f.date.startsWith(y)).sort((a,b)=>a.date.localeCompare(b.date)).forEach(f=>rows.push([fmtDate(f.date),f.type==='einnahme'?'Einnahme':'Ausgabe',f.category,f.text||'',f.childId?childName(getChild(f.childId)):'',(f.type==='einnahme'?f.amount:-f.amount).toFixed(2).replace('.',',')]));
+    const y=String(state.year); const rows=[['Datum','Monat','Art','Kategorie','Steuerfrei','Status','Beschreibung','Kind','Betrag']];
+    db.finance.filter(f=>f.date.startsWith(y)).sort((a,b)=>a.date.localeCompare(b.date)).forEach(f=>rows.push([fmtDate(f.date),f.period?monthLabel(f.period):'',f.type==='einnahme'?'Einnahme':'Ausgabe',f.category,isTaxFree(f)?'ja':'nein',isOpen(f)?'offen':'bezahlt',f.text||'',f.childId?childName(getChild(f.childId)):'',(f.type==='einnahme'?f.amount:-f.amount).toFixed(2).replace('.',',')]));
     shareOrDownload(`Finanzen_${y}.csv`, '﻿'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
   },
   /* Daten */
@@ -1386,6 +1714,14 @@ const FORMS = {
       measles:fd.get('measles'), medical:fd.get('medical'), consents:fd.getAll('consents'), notes:fd.get('notes')
     };
     if(next.endDate && next.startDate && next.endDate<next.startDate) return alert('Das Betreuungsende liegt vor dem Beginn.');
+    next.fees={}; for(const [k] of FEE_KEYS){ const raw=String(fd.get('fee_'+k)||'').trim(); const v=parseAmount(raw); if(raw && !(v>=0)) return alert('Bitte bei den Zahlungen gültige Beträge eingeben, z. B. 845,50.'); next.fees[k]=raw?v:''; }
+    if(id && num(c.hoursPerWeek)!==num(next.hoursPerWeek)){
+      const from=fd.get('hoursFrom')||todayISO();
+      let hist=(c.hoursHistory||[]).slice();
+      if(!hist.length && num(c.hoursPerWeek)) hist.push({from:c.startDate||from, hours:String(c.hoursPerWeek)});
+      hist=hist.filter(x=>x.from!==from); hist.push({from, hours:String(next.hoursPerWeek)});
+      next.hoursHistory=hist.sort((a,b)=>a.from.localeCompare(b.from));
+    }
     Object.assign(c,next); if(!id) db.children.push(c);
     save(); closeModal(); go('kind',{childId:c.id}); toast('Gespeichert');
   },
@@ -1393,17 +1729,43 @@ const FORMS = {
     const id=fd.get('id'); const a=id?db.attendance.find(x=>x.id===id):{id:uid(), childId:fd.get('childId'), date:fd.get('date')};
     const status=fd.get('status');
     const next={status, in:status==='anwesend'?fd.get('in'):'', out:status==='anwesend'?fd.get('out'):'', note:fd.get('note')};
+    if(fd.has('pickedBy')){ next.pickedBy=String(fd.get('pickedBy')||'').trim(); if(!next.pickedBy) next.pickedByOther=false; }
     if(status==='anwesend' && !next.in) return alert('Bitte die Bringzeit eintragen.');
     if(next.in && next.out && toMin(next.out)<toMin(next.in)) return alert('Die Abholzeit liegt vor der Bringzeit.');
     if(!id && att(a.childId,a.date)) return alert('Für diesen Tag gibt es bereits einen Eintrag.');
+    const until=fd.get('until');
+    if(!id && status!=='anwesend' && until && until>a.date){
+      const c=getChild(a.childId); let n=0, d=a.date;
+      while(d<=until){
+        if(d===a.date || (isActive(c,d) && isCareDay(c,d) && !holidayOn(d) && !att(c.id,d))){ db.attendance.push(Object.assign({id:uid(), childId:c.id, date:d}, next)); n++; }
+        d=addDays(d,1);
+      }
+      save(); closeModal(); render(); return toast(`${ATT_STATUS[status]}: ${n} Betreuungstag${n===1?'':'e'} eingetragen`);
+    }
     Object.assign(a,next); if(!id) db.attendance.push(a);
     save(); closeModal(); render();
   },
   log: fd => {
-    const id=fd.get('id'); const l=id?db.logs.find(x=>x.id===id):{id:uid(), childId:fd.get('childId'), date:fd.get('date'), type:fd.get('type')};
-    Object.assign(l,{time:fd.get('time'), until:fd.get('until')||'', detail:fd.get('detail')||'', text:fd.get('text').trim()});
-    if(!id) db.logs.push(l);
-    save(); closeModal(); render();
+    const id=fd.get('id');
+    const vals={time:fd.get('time'), until:fd.get('until')||'', detail:fd.get('detail')||'', text:fd.get('text').trim()};
+    if(vals.until && vals.time && toMin(vals.until)<toMin(vals.time)) return alert('„Aufgewacht“ liegt vor „Eingeschlafen“.');
+    if(id){ Object.assign(db.logs.find(x=>x.id===id), vals); save(); closeModal(); render(); return; }
+    let kids=fd.getAll('kids'); if(!kids.length && fd.get('childId')) kids=[fd.get('childId')];
+    if(!kids.length) return alert('Bitte mindestens ein Kind auswählen.');
+    for(const cid of kids) db.logs.push(Object.assign({id:uid(), childId:cid, date:fd.get('date'), type:fd.get('type')}, vals));
+    save(); closeModal(); render(); if(kids.length>1) toast(`Für ${kids.length} Kinder eingetragen`);
+  },
+  pickOther: fd => {
+    const a=db.attendance.find(x=>x.id===fd.get('id')); const name=String(fd.get('name')||'').trim();
+    if(!a) return; if(!name) return alert('Bitte den Namen der abholenden Person eintragen.');
+    a.out=nowTime(); a.pickedBy=name; a.pickedByOther=true; endSleep(a);
+    save(); closeModal(); render(); toast(`${getChild(a.childId).firstName} wurde von ${name} abgeholt`);
+  },
+  fixPickups: fd => {
+    let n=0, bad=[];
+    for(const a of missingPickups()){ const v=fd.get('out_'+a.id); if(!v) continue; if(toMin(v)<toMin(a.in)){ bad.push(getChild(a.childId).firstName); continue; } a.out=v; n++; }
+    if(bad.length) return alert(`Die Abholzeit liegt vor der Bringzeit: ${bad.join(', ')}`);
+    save(); closeModal(); render(); toast(`${n} Abholzeit${n===1?'':'en'} nachgetragen`);
   },
   obs: fd => {
     const id=fd.get('id'); const o=id?db.observations.find(x=>x.id===id):{id:uid()};
@@ -1433,12 +1795,40 @@ const FORMS = {
   },
   fin: fd => {
     const id=fd.get('id'); const f=id?db.finance.find(x=>x.id===id):{id:uid()};
-    const [type,category]=fd.get('cat').split('|');
-    const amount=Math.round(parseFloat(String(fd.get('amount')).replace(',','.'))*100)/100;
-    if(!isFinite(amount)) return alert('Bitte einen gültigen Betrag eingeben.');
-    Object.assign(f,{date:fd.get('date'), type, category, amount, childId:fd.get('childId'), text:fd.get('text').trim()});
+    const type=fd.get('type')==='ausgabe'?'ausgabe':'einnahme', category=fd.get('cat_'+type);
+    const amount=parseAmount(fd.get('amount'));
+    if(!(amount>0)) return alert('Bitte einen gültigen Betrag eingeben, z. B. 12,50.');
+    Object.assign(f,{date:fd.get('date'), type, category, amount, childId:fd.get('childId'), text:fd.get('text').trim(), status:fd.get('open')?'offen':''});
     if(!id) db.finance.push(f);
-    state.year=+f.date.slice(0,4); save(); closeModal(); render();
+    state.year=+f.date.slice(0,4); save(); closeModal(); render(); toast('Buchung gespeichert');
+  },
+  bookMonth: fd => {
+    const ym=fd.get('ym'); if(!ym) return;
+    const paid=!!fd.get('paid'); let n=0;
+    for(const v of fd.getAll('fee')){
+      const [cid,k]=v.split('|'); const fk=FEE_KEYS.find(x=>x[0]===k); const c=getChild(cid); if(!fk||!c) continue;
+      const amount=parseAmount(fd.get(`amt_${cid}_${k}`)); if(!(amount>0)) continue;
+      db.finance.push({id:uid(), date:paid?todayISO():ym+'-01', period:ym, type:'einnahme', category:fk[1], amount, childId:cid, text:monthLabel(ym), status:paid?'':'offen'}); n++;
+    }
+    state.year=+ym.slice(0,4); save(); closeModal(); render(); toast(`${n} Zahlung${n===1?'':'en'} angelegt`);
+  },
+  free: fd => {
+    const id=fd.get('id'); const fp=id?db.freePlaces.find(x=>x.id===id):{id:uid()};
+    const next={from:fd.get('from'), to:fd.get('to'), count:Math.max(1,parseInt(fd.get('count'))||1), note:fd.get('note').trim()};
+    if(!next.from) return alert('Bitte den Startmonat angeben.');
+    if(next.to && next.to<next.from) return alert('Der Endmonat liegt vor dem Startmonat.');
+    Object.assign(fp,next); if(!id) db.freePlaces.push(fp);
+    save(); closeModal(); render(); toast('Freihalteplatz gespeichert');
+  },
+  hours: fd => {
+    const c=getChild(fd.get('id')); if(!c) return;
+    const hist=[]; const n=+fd.get('n');
+    for(let i=0;i<n;i++){ const from=fd.get('hf_'+i), raw=String(fd.get('hh_'+i)||'').trim(); if(!from && !raw) continue;
+      if(!from || !raw || !(num(raw)>=0)) return alert('Bitte in jeder ausgefüllten Zeile Datum und Stunden angeben.');
+      hist.push({from, hours:String(num(raw))}); }
+    hist.sort((a,b)=>a.from.localeCompare(b.from));
+    c.hoursHistory=hist; if(hist.length) c.hoursPerWeek=String(hoursAt(c,todayISO()));
+    save(); closeModal(); render(); toast('Stundenverlauf gespeichert');
   },
   event: fd => {
     const id=fd.get('id'); const e=id?db.events.find(x=>x.id===id):{id:uid()};
@@ -1466,18 +1856,26 @@ const FORMS = {
   useTpl: fd => { state.tplChild=fd.get('childId'); state.tplMonth=fd.get('month')||todayISO().slice(0,7); closeModal(); go('dokument',{tplId:fd.get('id')}); },
   settings: fd => {
     for(const k of ['name','street','city','phone','email','jugendamt','bundesland']) db.settings[k]=(fd.get(k)||'').trim();
-    db.settings.pauschale=+fd.get('pauschale')||0; db.settings.vacationDays=+fd.get('vacationDays')||0;
+    db.settings.pauschale=+fd.get('pauschale')||0; db.settings.pauschaleFrei=+fd.get('pauschaleFrei')||0; db.settings.vacationDays=+fd.get('vacationDays')||0;
+    const lines=k=>[...new Set(String(fd.get(k)||'').split('\n').map(x=>x.trim()).filter(Boolean))];
+    db.settings.finCats={einnahme:lines('finCatsIn'), ausgabe:lines('finCatsOut')};
     save(); render(); toast('Einstellungen gespeichert');
   }
 };
 
 const CHANGES = {
-  setDate: el => { if(el.value){ state.date=el.value; render(); } },
+  setDate: el => { if(el.value){ state.date=el.value; state.showOthers=false; render(); } },
   docChild: el => { state.docChild=el.value; render(); },
   pfChild: el => { state.pfChild=el.value; render(); },
   month: el => { if(el.value){ state.month=el.value; render(); } },
   nwChild: el => { state.nwChild=el.value; render(); },
   year: el => { state.year=+el.value; render(); },
+  finType: el => { el.form.dataset.type=el.value; },
+  finMonth: el => { state.finMonth=el.value; render(); },
+  finCat: el => { state.finCat=el.value; render(); },
+  finChild: el => { state.finChild=el.value; render(); },
+  finQ: el => { state.finQ=el.value; render(); },
+  bookYm: el => { if(!el.value) return; state.bookYm=el.value; document.getElementById('modal-body').innerHTML=bookMonthForm(el.value); },
   photos: el => { const files=[...el.files]; el.value=''; handlePhotos(files); },
   restore: el => {
     const file=el.files[0]; if(!file) return;
@@ -1561,12 +1959,19 @@ function demoData(){
   ];
   // Finanzen
   const y=t.slice(0,4), cm=+t.slice(5,7);
+  paul.hoursHistory=[{from:paul.startDate,hours:'20'},{from:addDays(t,-60),hours:'30'}];
+  d.children.forEach(c=>{ c.fees={jugendamt:Math.round(num(c.hoursPerWeek)*4.33*6.5), eltern:'', essen:60}; });
   for(let m=1;m<=cm;m++){
     const ym=`${y}-${pad(m)}`;
     for(const c of d.children){ if(!activeInMonth(c,ym)) continue;
-      d.finance.push({id:uid(),date:`${ym}-05`,type:'einnahme',category:'Laufende Geldleistung Jugendamt',amount:Math.round(+c.hoursPerWeek*4.33*6.5),childId:c.id,text:'Monatliche Zahlung'});
-      d.finance.push({id:uid(),date:`${ym}-03`,type:'einnahme',category:'Essensgeld',amount:60,childId:c.id,text:'Essensgeld'});
+      const ref=c.startDate>ym+'-01'?c.startDate:ym+'-01';
+      const openJA = m===cm && (c===paul||c===leon), openEss = c===emma && m>=cm-1;
+      d.finance.push({id:uid(),date:`${ym}-05`,period:ym,type:'einnahme',category:'Laufende Geldleistung Jugendamt',amount:Math.round(hoursAt(c,ref)*4.33*6.5),childId:c.id,text:monthLabel(ym),status:openJA?'offen':''});
+      d.finance.push({id:uid(),date:`${ym}-03`,period:ym,type:'einnahme',category:'Essensgeld',amount:60,childId:c.id,text:monthLabel(ym),status:openEss?'offen':''});
     }
+    d.finance.push({id:uid(),date:`${ym}-06`,type:'einnahme',category:'Erstattung Alterssicherung',amount:96.5,childId:'',text:'Hälftige Erstattung Rentenversicherung'});
+    d.finance.push({id:uid(),date:`${ym}-06`,type:'einnahme',category:'Erstattung Kranken- und Pflegeversicherung',amount:118.4,childId:'',text:'Hälftige Erstattung KV/PV'});
+    if(m===3) d.finance.push({id:uid(),date:`${ym}-20`,type:'einnahme',category:'Erstattung Unfallversicherung',amount:72,childId:'',text:'Erstattung BGW-Beitrag'});
     d.finance.push({id:uid(),date:`${ym}-10`,type:'ausgabe',category:'Lebensmittel',amount:Math.round(180+rnd()*60),childId:'',text:'Einkäufe Verpflegung'});
     if(m%3===0) d.finance.push({id:uid(),date:`${ym}-15`,type:'ausgabe',category:'Spiel- und Bastelmaterial',amount:Math.round(30+rnd()*50),childId:'',text:'Bastelmaterial, Fingerfarben'});
   }
